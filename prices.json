@@ -1,11 +1,1464 @@
 {
- "checkedAt": "2026-12-05T23:30:00.000Z",
+ "checkedAt": "2026-12-05T23:50:41.450Z",
  "source": "https://snduk.com/eg/page/mutual-funds-prices-today",
  "funds": {
-  "AZG": { "name": "AZ Gold (Azimut)", "price": 22.2816, "date": "2026-12-03", "source": "az-gold-fund" },
-  "BSB": { "name": "Beltone Sabayek (gold)", "price": 1.5483, "date": "2026-12-03", "source": "sabayek-fund-beltone-gold" },
-  "HORUS": { "name": "Horus money market (Al Ahly)", "price": 21.9476, "date": "2026-12-02", "source": "horas-money-market-fund" },
-  "CIM": { "name": "CI fixed income, monthly payouts", "price": 1.9341, "date": "2026-12-03", "source": "ci-asset-management-fixed-income-fund" }
+  "AZG": {
+   "name": "AZ Gold (Azimut)",
+   "price": 22.2816,
+   "date": "2026-12-03",
+   "source": "az-gold-fund"
+  },
+  "BSB": {
+   "name": "Beltone Sabayek (gold)",
+   "price": 1.5483,
+   "date": "2026-12-03",
+   "source": "sabayek-fund-beltone-gold"
+  },
+  "HORUS": {
+   "name": "Horus money market (Al Ahly)",
+   "price": 21.9476,
+   "date": "2026-12-02",
+   "source": "horas-money-market-fund"
+  },
+  "CIM": {
+   "name": "CI fixed income, monthly payouts",
+   "price": 1.9341,
+   "date": "2026-12-03",
+   "source": "ci-asset-management-fixed-income-fund"
+  }
  },
- "all": []
+ "all": [
+  {
+   "id": "pharos-fund-1",
+   "name": "صندوق استثمار فاروس الأول",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 777.83,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-wafra",
+   "name": "صندوق بلتون وفرة للاستثمار في أسهم مؤشر الشريعة EGX33",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 2.0349,
+   "cur": "EGP"
+  },
+  {
+   "id": "sanabel-islamic-fund",
+   "name": "صندوق سنابل الإسلامي – مصرف ابوظبي الإسلامي و بنك SAIB",
+   "type": "أسهم",
+   "date": "2026-12-02",
+   "price": 786.8208,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbe-alhly-hayah-balanced-fund",
+   "name": "صندوق الأهلي حياة المتوازن",
+   "type": "متوازن",
+   "date": "2026-11-29",
+   "price": 343.59,
+   "cur": "EGP"
+  },
+  {
+   "id": "banque-misr-first-fund",
+   "name": "صندوق بنك مصر الأول ( دخل دوري ربع سنوي )",
+   "type": "متوازن",
+   "date": "2026-12-03",
+   "price": 19.49,
+   "cur": "EGP"
+  },
+  {
+   "id": "shield-equity-fund",
+   "name": "صندوق استثمار شيلد ( اسهم ) البنك العربي الافريقي",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 767.24,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-consumer-fund",
+   "name": "صندوق بلتون الاستهلاكي",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.6441,
+   "cur": "EGP"
+  },
+  {
+   "id": "tawazon-qnb-fund",
+   "name": "صندوق توازن QNB - صندوق استثمار بنك قطر الوطني الأهلي الثاني المتوازن",
+   "type": "متوازن",
+   "date": "2026-11-30",
+   "price": 803.2174,
+   "cur": "EGP"
+  },
+  {
+   "id": "naeem-misr-sharia-fund",
+   "name": "صندوق نعيم مصر للأسهم المتوافق مع الشريعة",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 47.58,
+   "cur": "EGP"
+  },
+  {
+   "id": "takamol-balanced-fund-cib",
+   "name": "صندوق تكامل - البنك التجاري الدولي CIB المتوازن",
+   "type": "متوازن",
+   "date": "2026-12-03",
+   "price": 834.91,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-thiqa-balanced-fund-cae",
+   "name": "صندوق الثقة المتوازن - صندوق استثمار بنك كريدي أجريكول مصر الرابع",
+   "type": "متوازن",
+   "date": "2026-11-26",
+   "price": 884.94,
+   "cur": "EGP"
+  },
+  {
+   "id": "sanadi-fund-bank-nxt",
+   "name": "صندوق سندي NXT – صندوق استثمار بنك نكست المتوازن",
+   "type": "متوازن",
+   "date": "2026-11-30",
+   "price": 27.0907,
+   "cur": "EGP"
+  },
+  {
+   "id": "az-gold-fund",
+   "name": "صندوق ازيموت جولد المتوافق مع الشريعة",
+   "type": "فى الذهب",
+   "date": "2026-12-03",
+   "price": 22.2816,
+   "cur": "EGP"
+  },
+  {
+   "id": "sabayek-fund-beltone-gold",
+   "name": "صندوق بلتون سبائك - للاستثمار في الذهب",
+   "type": "فى الذهب",
+   "date": "2026-12-03",
+   "price": 1.5483,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-ahly-dahab-fund",
+   "name": "الأهلي دهب - صندوق استثمار شركة الأهلي لإدارة الإستثمارات المالية وايفولف للاستثمار في الذهب",
+   "type": "فى الذهب",
+   "date": "2026-12-03",
+   "price": 165.686,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbk-al-mizan-balanced-fund",
+   "name": "صندوق الميزان - صندوق استثمار بنك الكويت الوطني المتوازن",
+   "type": "متوازن",
+   "date": "2026-11-26",
+   "price": 12.2336,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-wefak-shariah-compliant-fund",
+   "name": "صندوق الوفاق الإسلامي - البنك الزراعي المصري وبنك القاهرة",
+   "type": "أسهم",
+   "date": "2026-12-02",
+   "price": 44.8799,
+   "cur": "EGP"
+  },
+  {
+   "id": "CI-exporters-sectorial-fund",
+   "name": "صندوق سي اي تصدير",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 13.9887,
+   "cur": "EGP"
+  },
+  {
+   "id": "ezdehar-sharia-compliant-balanced-fund-fab",
+   "name": "صندوق ازدهار المتوازن FAB المتوافق مع الشريعة - بنك أبوظبي الأول",
+   "type": "متوازن",
+   "date": "2026-11-28",
+   "price": 473.3122,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-baraka-bank-shariah-balanced-fund",
+   "name": "صندوق استثمار بنك البركة مصر المتوازن - المتوافق مع الشريعة الاسلامية",
+   "type": "متوازن",
+   "date": "2026-11-29",
+   "price": 300.31,
+   "cur": "EGP"
+  },
+  {
+   "id": "hemaya-fund-cib",
+   "name": "صندوق حماية CIB - صندوق استثمار البنك التجاري الدولي الرابع",
+   "type": "حماية رأس المال",
+   "date": "2026-12-01",
+   "price": 831.9,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbe-seventh-mutual-fund",
+   "name": "الصندوق السابع البنك الأهلي المصري ( الأهلي قيمة )",
+   "type": "متوازن",
+   "date": "2026-12-03",
+   "price": 335.2259,
+   "cur": "EGP"
+  },
+  {
+   "id": "bareeq-fixed-income-fund",
+   "name": "صندوق استثمار بريق للدخل الثابت",
+   "type": "دخل ثابت",
+   "date": "2026-12-01",
+   "price": 222.2882,
+   "cur": "EGP"
+  },
+  {
+   "id": "horas-money-market-fund",
+   "name": "صندوق حورس النقدي - ذو العائد التراكمي والتوزيع الدوري",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 21.9476,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-hasad-daily-fund",
+   "name": "صندوق الحصاد اليومي – البنك الزراعي المصري",
+   "type": "سوق النقد",
+   "date": "2026-11-28",
+   "price": 76.8735,
+   "cur": "EGP"
+  },
+  {
+   "id": "istsmar-w-aman-fixed-income-fund",
+   "name": "صندوق استثمار و أمان للدخل الثابت",
+   "type": "دخل ثابت",
+   "date": "2026-12-01",
+   "price": 232.9215,
+   "cur": "EGP"
+  },
+  {
+   "id": "juman-money-market-fund-aaib",
+   "name": "صندوق استثمار جمان النقدي - AAIB",
+   "type": "سوق النقد",
+   "date": "2026-12-01",
+   "price": 835.2347,
+   "cur": "EGP"
+  },
+  {
+   "id": "siula-fund-ni-capital",
+   "name": "صندوق سيولة النقدي – ان أي كابيتال",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 25.7959,
+   "cur": "EGP"
+  },
+  {
+   "id": "el-fanar-money-market-fund",
+   "name": "صندوق الفنار النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-01",
+   "price": 184.0522,
+   "cur": "EGP"
+  },
+  {
+   "id": "makaseb-fund-gig-shariah",
+   "name": "صندوق مكاسب النقدي - جي أي جي مصر تكافل المتوافق مع الشريعة",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 21.6141,
+   "cur": "EGP"
+  },
+  {
+   "id": "gozoor-fixed-income-fund-aaib",
+   "name": "صندوق استثمار جذور - البنك العربي الأفريقي الدولي",
+   "type": "دخل ثابت",
+   "date": "2026-12-01",
+   "price": 58.4213,
+   "cur": "EGP"
+  },
+  {
+   "id": "themar-fund-qnb",
+   "name": "صندوق ثمار QNB - ذو العائد اليومي التراكمي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 1021.756,
+   "cur": "EGP"
+  },
+  {
+   "id": "diamond-money-market-fund",
+   "name": "صندوق دياموند النقدي | البنك العربي الافريقي الدولي",
+   "type": "سوق النقد",
+   "date": "2026-12-01",
+   "price": 224.5844,
+   "cur": "EGP"
+  },
+  {
+   "id": "misr-takaful-fund-mtf",
+   "name": "صندوق استثمار مصر للتأمين التكافلي النقدي - المتوافق مع الشريعة",
+   "type": "سوق النقد",
+   "date": "2026-12-01",
+   "price": 222.0967,
+   "cur": "EGP"
+  },
+  {
+   "id": "osoul-money-market-fund",
+   "name": "صندوق أصول CIB - صندوق استثمار البنك التجاري الدولي النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 1158.48,
+   "cur": "EGP"
+  },
+  {
+   "id": "azimut-equity-opportunities-fund",
+   "name": "صندوق أزيموت فرص AZ - لفرص الأسهم",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 48.0829,
+   "cur": "EGP"
+  },
+  {
+   "id": "national-bank-balanced-fund",
+   "name": "صندوق استثمار البنك الأهلى الأول المتوازن ( ذو العائد الدوري التراكمي )",
+   "type": "متوازن",
+   "date": "2026-11-29",
+   "price": 162.87,
+   "cur": "EGP"
+  },
+  {
+   "id": "bank-alexandria-mutual-fund-1",
+   "name": "صندوق بنك الإسكندرية الأول ذو العائد الدوري والنمو الرأسمالي",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 1704.87,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-barakat-fund",
+   "name": "صندوق البركات ( المتوافق مع الشريعة ) - بنك البركة مصر",
+   "type": "سوق النقد",
+   "date": "2026-11-29",
+   "price": 273.85,
+   "cur": "EGP"
+  },
+  {
+   "id": "mazid-fund-emirates-nbd",
+   "name": "صندوق مزيد النقدي - بنك الإمارات دبي الوطني مصر",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 1556.1,
+   "cur": "EGP"
+  },
+  {
+   "id": "el-naharda-adib-shariah-money-market-fund",
+   "name": "صندوق النهارده النقدي ADIB المتوافق مع الشريعة الاسلامية",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 438.1948,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-meya-100",
+   "name": "صندوق بلتون مية مية (100/100) للاستثمار في أسهم مؤشر EGX100",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 2.1835,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-financial-fund",
+   "name": "صندوق بلتون المالي للاستثمار فى أسهم القطاعات المالية",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.6294,
+   "cur": "EGP"
+  },
+  {
+   "id": "bashayer-islamic-fund",
+   "name": "صندوق بشائر - صندوق البنك الأهلى السادس وبنك البركة مصر",
+   "type": "أسهم",
+   "date": "2026-11-29",
+   "price": 372.63,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-hayah-nbk-islamic-fund",
+   "name": "صندوق استثمار الحياة المتوافق مع الشريعة الإسلامية من بنك الكويت الوطني مصر",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 89.2261,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-telecom-it-sectoral-fund",
+   "name": "صندوق سي اي تكنولوجيا و اتصالات",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 17.1864,
+   "cur": "EGP"
+  },
+  {
+   "id": "alahly-tamayoz-money-market-fund",
+   "name": "صندوق الأهلي تميز",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 17.1433,
+   "cur": "EGP"
+  },
+  {
+   "id": "banque-misr-day-by-day-fund",
+   "name": "صندوق بنك مصر يوم ب يوم النقدى ذو العائد اليومي التراكمى",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 119.7899,
+   "cur": "EGP"
+  },
+  {
+   "id": "azimut-nasser-islamic-money-fund",
+   "name": "صندوق أزيموت ناصر النقدي المتوافق مع الشريعة الاسلامية",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 19.0156,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbe-fourth-money-market-fund",
+   "name": "صندوق استثمار البنك الأهلي المصري الرابع النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 301.3154,
+   "cur": "EGP"
+  },
+  {
+   "id": "guard-fund",
+   "name": "صندوق جارد - البنك العربي الافريقي الدولي",
+   "type": "حماية رأس المال",
+   "date": "2026-12-01",
+   "price": 36.9716,
+   "cur": "EGP"
+  },
+  {
+   "id": "aman-fund-faisal-cib",
+   "name": "صندوق أمان المتوافق مع الشريعة - صندوق استثمار بنك فيصل و بنك CIB",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 507.9,
+   "cur": "EGP"
+  },
+  {
+   "id": "bdc-first-fund",
+   "name": "صندوق استثمار بنك القاهرة الأول ( صندوق الأسهم ) التراكمي",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 44.78,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-consumer-sectorial-fund",
+   "name": "صندوق سي آى استهلاكي - للاستثمار في أسهم القطاعات ( الإصدار الرابع )",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.6441,
+   "cur": "EGP"
+  },
+  {
+   "id": "thabat-fund-cib",
+   "name": "صندوق ثبات CIB - للاستثمار في أدوات الدخل الثابت",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 627.26,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-fixed-income-usd-fund",
+   "name": "صندوق بلتون دولار للدخل الثابت",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-11-30",
+   "price": 1.1896,
+   "cur": "USD"
+  },
+  {
+   "id": "maksab-oz-usd-fund",
+   "name": "صندوق مكسب OZ لأدوات الدخل الثابت بالدولار",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-11-30",
+   "price": 1.1998,
+   "cur": "USD"
+  },
+  {
+   "id": "menthum-usd-fixed-income-fund",
+   "name": "صندوق استثمار منثم للدخل الثابت بالدولار الأمريكي",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-12-02",
+   "price": 1.1064,
+   "cur": "USD"
+  },
+  {
+   "id": "ciam-gold-fund-gold-masr",
+   "name": "صندوق جولد مصر - سي آى استس مانجمنت للاستثمار في الذهب المتوافق مع أحكام الشريعة الإسلامية",
+   "type": "فى الذهب",
+   "date": "2026-12-03",
+   "price": 0.9985,
+   "cur": "EGP"
+  },
+  {
+   "id": "dahab-mubasher-gold-fund",
+   "name": "صندوق دهب مباشر - صندوق استثمار مباشر إيفولف للاستثمار في الذهب",
+   "type": "فى الذهب",
+   "date": "2026-11-30",
+   "price": 11.59,
+   "cur": "EGP"
+  },
+  {
+   "id": "azimut-usd-az-30-Fund",
+   "name": "صندوق ازيموت استحقاق 2030 بالدولار",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-12-01",
+   "price": 10.2486,
+   "cur": "USD"
+  },
+  {
+   "id": "granite-egp-money-market-fund",
+   "name": "صندوق استثمار جرانيت لأدوات الدخل الثابت ( جنية مصري )",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 1.2257,
+   "cur": "EGP"
+  },
+  {
+   "id": "azimut-az-lv-equity-opportunities-fund",
+   "name": "صندوق أزيموت AZ-LV لفرص الأسهم منخفضة التقلبات السعرية",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.2763,
+   "cur": "EGP"
+  },
+  {
+   "id": "sahmy-70-fund-ni-capital",
+   "name": "صندوق سهمي 70 إن أي كابيتال للاستثمار في الأسهم المصرية",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 18.8934,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-b-alpha-fund",
+   "name": "صندوق بلتون بي ألفا (B-Alpha) للاستثمار النشط في الأسهم",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.3738,
+   "cur": "EGP"
+  },
+  {
+   "id": "gosour-equity-fund",
+   "name": "صندوق جسور للاستثمار في الأسهم – ذو العائد التراكمي",
+   "type": "أسهم",
+   "date": "2026-12-01",
+   "price": 10.46,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-fadda-silver-fund",
+   "name": "بلتون فضة - صندوق استثمار بلتون ايفولف للاستثمار في الفضة ذو العائد التراكمي",
+   "type": "سلع",
+   "date": "2026-12-03",
+   "price": 0.6162,
+   "cur": "EGP"
+  },
+  {
+   "id": "kenz-egx33-shariah-fund",
+   "name": "صندوق كنز شريعة EGX33 - للاسثمار في الاسهم",
+   "type": "أسهم",
+   "date": "2026-12-01",
+   "price": 171.08,
+   "cur": "EGP"
+  },
+  {
+   "id": "namaa-equity-fund-nbk",
+   "name": "صندوق نماء - بنك الكويت الوطني مصر",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 75.789,
+   "cur": "EGP"
+  },
+  {
+   "id": "faisal-islamic-bank-egypt-fund",
+   "name": "صندوق استثمار بنك فيصل الإسلامي",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 551.01,
+   "cur": "EGP"
+  },
+  {
+   "id": "istithmar-fund-cib",
+   "name": "صندوق استثمار CIB البنك التجاري الدولي",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1010.23,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-industrial-fund",
+   "name": "صندوق بلتون الصناعي - للاستثمار في أسهم القطاعات الصناعية",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.5972,
+   "cur": "EGP"
+  },
+  {
+   "id": "misr-fourth-fund-elhessn",
+   "name": "صندوق استثمار بنك مصر الرابع – صندوق الحصن المتوافق مع الشريعة",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 22.6,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbe-fund-3-equity",
+   "name": "صندوق استثمار البنك الأهلى المصري الثالث - أسهم",
+   "type": "أسهم",
+   "date": "2026-11-29",
+   "price": 590.55,
+   "cur": "EGP"
+  },
+  {
+   "id": "azimut-opportunities-shariah-az",
+   "name": "صندوق ازيموت فرص الشريعة AZ",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.8951,
+   "cur": "EGP"
+  },
+  {
+   "id": "misr-equity-fund",
+   "name": "صندوق مصر إكويتي - سى آي استس مانجمنت للأسهم",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 35.739,
+   "cur": "EGP"
+  },
+  {
+   "id": "banque-misr-third-fund",
+   "name": "صندوق بنك مصر الثالث ذو العائد التراكمى والتوزيع الدورى",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 32.28,
+   "cur": "EGP"
+  },
+  {
+   "id": "alpha-shariaa-fund-kfh-bank",
+   "name": "صندوق ألفا للاستثمار فى الأسهم ( متوافق مع الشريعة ) بنك بيت التمويل الكويتي - مصر",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 125.4395,
+   "cur": "EGP"
+  },
+  {
+   "id": "helal-fund-bank-nxt",
+   "name": "صندوق هلال - ﺑﻨﻚ ﻧﻜﺴﺖ ( المتوافق مع الشريعة )",
+   "type": "أسهم",
+   "date": "2026-11-28",
+   "price": 359.8874,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-real-estate-fund",
+   "name": "صندوق بلتون العقاري - للإستثمار في أسهم القطاعات العقارية",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.775,
+   "cur": "EGP"
+  },
+  {
+   "id": "mubasher-equity-fund",
+   "name": "صندوق أسهم مباشر - للاستثمار في الأسهم المصرية",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 1.9581,
+   "cur": "EGP"
+  },
+  {
+   "id": "misr-shariah-equity-fund",
+   "name": "صندوق مصر شريعة إكويتي - للاستثمار في مؤشر الشريعة EGX33",
+   "type": "مؤشر",
+   "date": "2026-12-03",
+   "price": 21.1123,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-financial-fintech-sectoral-fund-cff",
+   "name": "صندوق سي آي مال ومدفوعات رقمية القطاعي",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 19.9585,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbe-second-mutual-fund-2",
+   "name": "صندوق استثمار البنك الأهلي المصري الثاني ( أسهم )",
+   "type": "أسهم",
+   "date": "2026-11-29",
+   "price": 289.6,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbe-fund-5",
+   "name": "صندوق استثمار البنك الأهلي المصري الخامس",
+   "type": "أسهم",
+   "date": "2026-11-29",
+   "price": 51.94,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-ipo-fund",
+   "name": "صندوق سي اي للاكتتابات الأولية",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 10.9604,
+   "cur": "EGP"
+  },
+  {
+   "id": "momentum-cairo-capital-fund",
+   "name": "صندوق مومنتم كايرو كابيتال التراكمي",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 13.2038,
+   "cur": "EGP"
+  },
+  {
+   "id": "zaldi-star-fund",
+   "name": "صندوق زالدي ستار النقدي | Zaldi Star",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 1.1187,
+   "cur": "EGP"
+  },
+  {
+   "id": "thndr-t70-fund",
+   "name": "صندوق ثاندر T70",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.4393,
+   "cur": "EGP"
+  },
+  {
+   "id": "al-raeed-fund-Pioneers",
+   "name": "صندوق الرائد ( صندوق استثمار بايونيرز الأول )",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 272.46,
+   "cur": "EGP"
+  },
+  {
+   "id": "sahmy-fund-ni-capital",
+   "name": "صندوق سهمي – ان اى كابيتال",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 37.5549,
+   "cur": "EGP"
+  },
+  {
+   "id": "saib-fund-2",
+   "name": "صندوق استثمار SAIB الثانى - بنك الشركة المصرفية العربية الدولية",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 635.277,
+   "cur": "EGP"
+  },
+  {
+   "id": "mid-bank-first-fund",
+   "name": "صندوق استثمار ميد بنك الأول - MID BANK",
+   "type": "أسهم",
+   "date": "2026-11-29",
+   "price": 207.11,
+   "cur": "EGP"
+  },
+  {
+   "id": "alkhabeer-fund",
+   "name": "صندوق الخبير - البنك المصري لتنمية الصادرات",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 625.87,
+   "cur": "EGP"
+  },
+  {
+   "id": "banque-misr-second-fund",
+   "name": "صندوق استثمار بنك مصر الثاني",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 21.78,
+   "cur": "EGP"
+  },
+  {
+   "id": "alajial-fund-suez-canal-bank",
+   "name": "صندوق الأجيال - بنك قناة السويس",
+   "type": "أسهم",
+   "date": "2026-12-02",
+   "price": 68.485,
+   "cur": "EGP"
+  },
+  {
+   "id": "konooz-fund-ebank",
+   "name": "صندوق كنوز - البنك المصري لتنمية الصادرات",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 830.8786,
+   "cur": "EGP"
+  },
+  {
+   "id": "tadawol-fund",
+   "name": "صندوق تداول QNB بنك قطر الوطني الأهلي",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 968.0078,
+   "cur": "EGP"
+  },
+  {
+   "id": "15-30-fixed-income-fund",
+   "name": "صندوق 15/30 للدخل الثابت - ان اي كابيتال",
+   "type": "دخل ثابت",
+   "date": "2026-12-02",
+   "price": 22.8503,
+   "cur": "EGP"
+  },
+  {
+   "id": "afaaq-fixed-income-fund",
+   "name": "صندوق استثمار افاق - للأوراق المالية ذات العائد الثابت",
+   "type": "دخل ثابت",
+   "date": "2026-12-01",
+   "price": 276.4657,
+   "cur": "EGP"
+  },
+  {
+   "id": "nbe-fund9-elwaed",
+   "name": "صندوق البنك الأهلي التاسع - صندوق الواعد",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 2543.2555,
+   "cur": "EGP"
+  },
+  {
+   "id": "arope-money-market-fund",
+   "name": "صندوق أروب النقدي - ذو العائد التراكمي",
+   "type": "سوق النقد",
+   "date": "2026-11-28",
+   "price": 474.84,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-b-secure-fund",
+   "name": "صندوق بلتون بي سيكيور ( B-Secure )",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 2.0696,
+   "cur": "EGP"
+  },
+  {
+   "id": "mawared-fund",
+   "name": "صندوق موارد للسيولة النقدية - بنك التعمير والإسكان",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 74.9494,
+   "cur": "EGP"
+  },
+  {
+   "id": "maksab-oz-euro-fund",
+   "name": "صندوق مكسب OZ باليورو لأدوات الدخل الثابت",
+   "type": "دخل ثابت",
+   "date": "2026-11-30",
+   "price": 1.0906,
+   "cur": "EUR"
+  },
+  {
+   "id": "hermes-equity-fund-1",
+   "name": "صندوق هيرميس للأسهم - الإصدار الأول",
+   "type": "أسهم",
+   "date": "2026-12-02",
+   "price": 1.12,
+   "cur": "EGP"
+  },
+  {
+   "id": "hermes-fund-usd",
+   "name": "صندوق هيرميس للدخل الثابت بالدولار الامريكي",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-12-02",
+   "price": 1.0351,
+   "cur": "USD"
+  },
+  {
+   "id": "hermes-gold-fund",
+   "name": "صندوق هيرميس للاستثمار في الذهب",
+   "type": "فى الذهب",
+   "date": "2026-12-02",
+   "price": 0.8497,
+   "cur": "EGP"
+  },
+  {
+   "id": "pfi-cashi-money-market-fund",
+   "name": "صندوق كاشي PFI للسيولة النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 12.1731,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-b35-fund",
+   "name": "صندوق بلتون بي 35 ( B35 )",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.28,
+   "cur": "EGP"
+  },
+  {
+   "id": "zaldi-elmasry-fund",
+   "name": "صندوق زالدي المصري",
+   "type": "أسهم",
+   "date": "2026-11-29",
+   "price": 12.2,
+   "cur": "EGP"
+  },
+  {
+   "id": "rawajj-money-market-fund",
+   "name": "صندوق رواج النقدي - أسباير كابيتال",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 115.1153,
+   "cur": "EGP"
+  },
+  {
+   "id": "stream-fixed-income-fund",
+   "name": "صندوق ستريم لأدوات الدخل الثابت - كايرو كابيتال",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 1.3008,
+   "cur": "EGP"
+  },
+  {
+   "id": "thndr-savings-clouds-az",
+   "name": "صندوق ثاندر توفير az ( كلاودز الادخار )",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 1.3739,
+   "cur": "EGP"
+  },
+  {
+   "id": "waffrah-plus-fund-aspire",
+   "name": "صندوق وفرة بلس - أسباير كابيتال",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 10.65,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-the-quant-fund",
+   "name": "صندوق سي اي ذا كوانت - CI The Quant",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 11.1302,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-20-hd-fund",
+   "name": "HD صندوق سي اي",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 10.8893,
+   "cur": "EGP"
+  },
+  {
+   "id": "odin-4-money-market-fund",
+   "name": "صندوق استثمار أودن النقدي - أودن الرابع",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 1.3136,
+   "cur": "EGP"
+  },
+  {
+   "id": "odin-equity-fund-trend",
+   "name": "صندوق أودن ترند - للإستثمار في الأسهم",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.1632,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-real-estate-fund-cre",
+   "name": "صندوق سي آي عقارات وبناء ( CRE )",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 19.2667,
+   "cur": "EGP"
+  },
+  {
+   "id": "altameer-fund",
+   "name": "صندوق استثمار التعمير - بنك التعمير والإسكان",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 846.42,
+   "cur": "EGP"
+  },
+  {
+   "id": "wethaq-money-market-fund",
+   "name": "صندوق وثاق النقدى",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 24.6428,
+   "cur": "EGP"
+  },
+  {
+   "id": "tharaa-fund",
+   "name": "صندوق استثمار ثراء للسيولة النقدية",
+   "type": "سوق النقد",
+   "date": "2026-11-30",
+   "price": 47.6023,
+   "cur": "EGP"
+  },
+  {
+   "id": "bond$-fixed-income-fund",
+   "name": "صندوق بوندز دخل ثابت بالدولار الأمريكي Bond$",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-12-01",
+   "price": 10.3303,
+   "cur": "USD"
+  },
+  {
+   "id": "beltone-b70-fund",
+   "name": "صندوق بلتون بي 70 ( B70 )",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 1.3578,
+   "cur": "EGP"
+  },
+  {
+   "id": "target-first-fixed-income-fund",
+   "name": "صندوق تارجت الأول للدخل الثابت",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 12.0634,
+   "cur": "EGP"
+  },
+  {
+   "id": "efg-hermes-islamic-equity-fund",
+   "name": "صندوق هيرميس لأسهم الشريعة",
+   "type": "أسهم",
+   "date": "2026-12-02",
+   "price": 1.26,
+   "cur": "EGP"
+  },
+  {
+   "id": "banque-misr-fund-euro",
+   "name": "صندوق استثمار بنك مصر النقدى باليورو ( يوم بــ يوم يورو )",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 11.9952,
+   "cur": "EUR"
+  },
+  {
+   "id": "day-by-day-fund-usd",
+   "name": "صندوق استثمار بنك مصر النقدي بالدولار (يوم بـ يوم دولار)",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 14.9335,
+   "cur": "USD"
+  },
+  {
+   "id": "menthum-money-market-fund",
+   "name": "صندوق منثم النقدي ذو العائد اليومي التراكمي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 1.9924,
+   "cur": "EGP"
+  },
+  {
+   "id": "misr-daily-fund",
+   "name": "صندوق مصر اليومي - سي آي استس مانجمنت",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 20.3239,
+   "cur": "EGP"
+  },
+  {
+   "id": "prime-nmw-fund",
+   "name": "صندوق برايم نمو للاستثمار في الأسهم",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 12.127,
+   "cur": "EGP"
+  },
+  {
+   "id": "tharwa-money-market-fund",
+   "name": "صندوق ثروة النقدي - بنك بيت التمويل الكويتي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 658.2474,
+   "cur": "EGP"
+  },
+  {
+   "id": "iskan-money-market-fund",
+   "name": "صندوق استثمار اسكان للتأمين النقدي ( كل يوم )",
+   "type": "سوق النقد",
+   "date": "2026-12-01",
+   "price": 20.737,
+   "cur": "EGP"
+  },
+  {
+   "id": "kenz-foras-equity-fund",
+   "name": "صندوق كنز فرص للاستثمار فى الأسهم",
+   "type": "أسهم",
+   "date": "2026-12-01",
+   "price": 142.76,
+   "cur": "EGP"
+  },
+  {
+   "id": "credit-agricole-first-mutual-fund",
+   "name": "صندوق استثمار بنك كريدي أجريكول الأول",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 1861.4,
+   "cur": "EGP"
+  },
+  {
+   "id": "albaraka-bank-islamic-fund",
+   "name": "صندوق استثمار بنك البركة ذو العائد الدوري",
+   "type": "أسهم",
+   "date": "2026-11-30",
+   "price": 600.1,
+   "cur": "EGP"
+  },
+  {
+   "id": "fawry-money-market-fund",
+   "name": "صندوق استثمار فوري النقدي للسيولة ( فوري يومي )",
+   "type": "سوق النقد",
+   "date": "2026-11-26",
+   "price": 2.2457,
+   "cur": "EGP"
+  },
+  {
+   "id": "bank-nxt-money-market-fund",
+   "name": "صندوق بنك نكست النقدي ذو العائد اليومي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 27.9208,
+   "cur": "EGP"
+  },
+  {
+   "id": "yomaty-fund-arab-bank",
+   "name": "صندوق يوماتي النقدي - البنك العربي",
+   "type": "سوق النقد",
+   "date": "2026-11-29",
+   "price": 77.42,
+   "cur": "EGP"
+  },
+  {
+   "id": "ishraq-money-market-fund",
+   "name": "صندوق إشراق للسيولة بالجنيه المصري - بنك الكويت الوطني مصر",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 73.382,
+   "cur": "EGP"
+  },
+  {
+   "id": "modkharaty-fund",
+   "name": "صندوق مدخراتي النقدي - بنك أبوظبي الأول مصر",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 79.3746,
+   "cur": "EGP"
+  },
+  {
+   "id": "cash-mubasher-fund",
+   "name": "صندوق استثمار مباشر كابيتال ذو العائد اليومي التراكمي - كاش مباشر",
+   "type": "دخل ثابت",
+   "date": "2026-11-30",
+   "price": 25.14,
+   "cur": "EGP"
+  },
+  {
+   "id": "fadda-mubasher-fund",
+   "name": "صندوق استثمار فضة مباشر",
+   "type": "سلع",
+   "date": "2026-11-30",
+   "price": 8.2378,
+   "cur": "EGP"
+  },
+  {
+   "id": "kenz-egx70-fund",
+   "name": "صندوق كنز EGX70 EWI - العربي الافريقي للاستثمارات",
+   "type": "أسهم",
+   "date": "2026-12-01",
+   "price": 93.59,
+   "cur": "EGP"
+  },
+  {
+   "id": "elthabet-fund-banque-du-caire",
+   "name": "صندوق الثابت لأدوات الدين - بنك القاهرة",
+   "type": "دخل ثابت",
+   "date": "2026-11-30",
+   "price": 539.08,
+   "cur": "EGP"
+  },
+  {
+   "id": "rakhaa-money-market-fund",
+   "name": "صندوق رخاء النقدي - المصرف المتحد",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 155.64,
+   "cur": "EGP"
+  },
+  {
+   "id": "suez-canal-bank-money-market-fund",
+   "name": "صندوق استثمار بنك قناة السويس النقدي - السويس اليومي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 26.6625,
+   "cur": "EGP"
+  },
+  {
+   "id": "agricultural-bank-fund-1",
+   "name": "صندوق الاستثمار الأول للبنك الزراعي المصري ( الماسي )",
+   "type": "متوازن",
+   "date": "2026-11-26",
+   "price": 73.45,
+   "cur": "EGP"
+  },
+  {
+   "id": "misr-al-mostakbal-fund",
+   "name": "صندوق استثمار مصر المستقبل",
+   "type": "أسهم",
+   "date": "2026-11-29",
+   "price": 80.42,
+   "cur": "EGP"
+  },
+  {
+   "id": "menthum-grow-fund",
+   "name": "صندوق منثم Menthum Grow Fund ذو العائد التراكمي",
+   "type": "أسهم",
+   "date": "2026-12-02",
+   "price": 1.5754,
+   "cur": "EGP"
+  },
+  {
+   "id": "ci-asset-management-fixed-income-fund",
+   "name": "صندوق استثمار سي اي استس مانجمنت للدخل الثابت ذو التوزيعات الشهريه",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 1.9341,
+   "cur": "EGP"
+  },
+  {
+   "id": "allianz-money-market-fund",
+   "name": "صندوق استثمار شركة أليانز لتأمينات الحياة النقدي",
+   "type": "سوق النقد",
+   "date": "2026-11-28",
+   "price": 21.6919,
+   "cur": "EGP"
+  },
+  {
+   "id": "credit-agricole-money-market-fund",
+   "name": "صندوق استثمار بنك كريدي أجريكول مصر الثالث النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 1185.59,
+   "cur": "EGP"
+  },
+  {
+   "id": "banque-du-caire-second-fund",
+   "name": "صندوق بنك القاهرة الثانى - القاهرة اليومى",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 77.7859,
+   "cur": "EGP"
+  },
+  {
+   "id": "mazaya-money-market-fund",
+   "name": "صندوق استثمار مزايا النقدي - بنك المؤسسة العربية المصرفية",
+   "type": "سوق النقد",
+   "date": "2026-11-29",
+   "price": 78.25,
+   "cur": "EGP"
+  },
+  {
+   "id": "bank-of-alexandria-fixed-income-fund",
+   "name": "صندوق بنك الاسكندرية الثالث للاستثمار في أدوات الدين",
+   "type": "دخل ثابت",
+   "date": "2026-12-02",
+   "price": 63.9802,
+   "cur": "EGP"
+  },
+  {
+   "id": "efg-hermes-money-market-fund",
+   "name": "صندوق هيرميس النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 1.1696,
+   "cur": "EGP"
+  },
+  {
+   "id": "granite-usd-fixed-income-fund",
+   "name": "صندوق جرانيت للدخل الثابت بالدولار الامريكي",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-12-03",
+   "price": 1.0288,
+   "cur": "USD"
+  },
+  {
+   "id": "ruya-equity-fund",
+   "name": "صندوق رؤية للأسهم المتداولة",
+   "type": "أسهم",
+   "date": "2026-11-26",
+   "price": 11.478,
+   "cur": "EGP"
+  },
+  {
+   "id": "etmnan-fund-fab-misr",
+   "name": "صندوق اطمئنان - بنك ابو ظبي الاول مصر",
+   "type": "حماية رأس المال",
+   "date": "2026-11-28",
+   "price": 354.9868,
+   "cur": "EGP"
+  },
+  {
+   "id": "azimut-fixed-income-fund-edkhar-az",
+   "name": "صندوق ازيموت ادخار AZ لادوات الدخل الثابت",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 21.9169,
+   "cur": "EGP"
+  },
+  {
+   "id": "mubasher-fixed-income-fund-usd",
+   "name": "صندوق دولار مباشر للدخل الثابت بالدولار الأمريكي",
+   "type": "دخل ثابت بالدولار الامريكي",
+   "date": "2026-11-30",
+   "price": 1.0389,
+   "cur": "USD"
+  },
+  {
+   "id": "kenz-egx35-lv-fund",
+   "name": "صندوق كنز EGX35 LV - العربي الافريقي للاستثمارات",
+   "type": "أسهم",
+   "date": "2026-12-01",
+   "price": 91.93,
+   "cur": "EGP"
+  },
+  {
+   "id": "az-wilzy-fund",
+   "name": "صندوق أزيموت ويلزي AZ-Wilzy",
+   "type": "سوق النقد",
+   "date": "2026-12-03",
+   "price": 1.0342,
+   "cur": "EGP"
+  },
+  {
+   "id": "bullion-precious-metals-fund",
+   "name": "صندوق بوليون BULLION للاستثمار في الذهب والفضة",
+   "type": "فى الذهب",
+   "date": "2026-12-01",
+   "price": 9.4016,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-b-yawmy-fund",
+   "name": "صندوق بلتون يومي - B ذو العائد اليومي التراكمي",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 1.0711,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-b-cobonat-fund",
+   "name": "صندوق بلتون بي كوبونات B-Cobonat",
+   "type": "دخل ثابت",
+   "date": "2026-12-03",
+   "price": 1.0554,
+   "cur": "EGP"
+  },
+  {
+   "id": "el-shakmagya-bokra-gold-fund",
+   "name": "صندوق الشكمجية بكرة للاستثمار فى الذهب",
+   "type": "فى الذهب",
+   "date": "2026-12-02",
+   "price": 0.8443,
+   "cur": "EGP"
+  },
+  {
+   "id": "manasek-islamic-fund",
+   "name": "صندوق مناسك الإسلامى - البركة كابيتال",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 113.6153,
+   "cur": "EGP"
+  },
+  {
+   "id": "beltone-torohat-fund",
+   "name": "صندوق بلتون طروحات B-Torohat",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 0.911,
+   "cur": "EGP"
+  },
+  {
+   "id": "zayed-kol-youm-money-market-fund",
+   "name": "صندوق زايد كل يوم - بنك أبوظبى التجارى",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 107.4865,
+   "cur": "EGP"
+  },
+  {
+   "id": "elrabeh-fund-saib",
+   "name": "صندوق الرابح - SAIB",
+   "type": "دخل ثابت",
+   "date": "2026-12-02",
+   "price": 475.5552,
+   "cur": "EGP"
+  },
+  {
+   "id": "alex-bank-money-market-fund",
+   "name": "صندوق استثمار بنك الاسكندرية الثاني النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-02",
+   "price": 105.471,
+   "cur": "EGP"
+  },
+  {
+   "id": "acumen-iqtinas-fund",
+   "name": "صندوق أكيومن اقتناص",
+   "type": "أسهم",
+   "date": "2026-12-03",
+   "price": 0.9832,
+   "cur": "EGP"
+  },
+  {
+   "id": "aman-money-market-fund",
+   "name": "صندوق أمان النقدي",
+   "type": "سوق النقد",
+   "date": "2026-11-30",
+   "price": 1.941,
+   "cur": "EGP"
+  },
+  {
+   "id": "sarwaty-money-market-fund",
+   "name": "صندوق ثروتي الانمائي النقدي",
+   "type": "سوق النقد",
+   "date": "2026-12-01",
+   "price": 233.3792,
+   "cur": "EGP"
+  },
+  {
+   "id": "mid-bank-second-fund-money-market",
+   "name": "صندوق استثمار ميدبنك الثاني النقدي",
+   "type": "سوق النقد",
+   "date": "2026-11-29",
+   "price": 1077.71,
+   "cur": "EGP"
+  },
+  {
+   "id": "misr-insurance-fund",
+   "name": "صندوق استثمار مصر للتأمين - الحصن اليومي",
+   "type": "سوق النقد",
+   "date": "2026-11-30",
+   "price": 49.4992,
+   "cur": "EGP"
+  }
+ ]
 }
