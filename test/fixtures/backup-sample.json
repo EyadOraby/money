@@ -1,0 +1,12 @@
+{
+ "app": "money",
+ "v": 1,
+ "items": [
+  { "id": "a1", "kind": "account", "name": "Current account", "place": "Sample Bank", "balance": "50000" },
+  { "id": "c1", "kind": "cd", "name": "3-year CD", "place": "Sample Bank", "principal": "100000", "rate": "24", "payout": "monthly", "start": "2026-01-15", "end": "2029-01-15" },
+  { "id": "f1", "kind": "fund", "name": "Gold fund", "place": "Sample App", "feed": "AZG", "units": "100", "invested": "2000" },
+  { "id": "i1", "kind": "income", "name": "Salary", "amount": "30000", "freq": "monthly", "start": "2026-01-25" },
+  { "id": "k1", "kind": "cost", "name": "Rent", "amount": "8000", "freq": "monthly", "start": "2026-01-01" },
+  { "id": "d1", "kind": "debt", "name": "Phone instalments", "place": "Shop", "amount": "6000", "installment": "1000", "freq": "monthly", "next": "2026-12-20" }
+ ]
+}

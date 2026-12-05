@@ -1,0 +1,11 @@
+{
+ "checkedAt": "2026-12-05T23:30:00.000Z",
+ "source": "https://snduk.com/eg/page/mutual-funds-prices-today",
+ "funds": {
+  "AZG": { "name": "AZ Gold (Azimut)", "price": 22.2816, "date": "2026-12-03", "source": "az-gold-fund" },
+  "BSB": { "name": "Beltone Sabayek (gold)", "price": 1.5483, "date": "2026-12-03", "source": "sabayek-fund-beltone-gold" },
+  "HORUS": { "name": "Horus money market (Al Ahly)", "price": 21.9476, "date": "2026-12-02", "source": "horas-money-market-fund" },
+  "CIM": { "name": "CI fixed income, monthly payouts", "price": 1.9341, "date": "2026-12-03", "source": "ci-asset-management-fixed-income-fund" }
+ },
+ "all": []
+}
