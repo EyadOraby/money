@@ -1,7 +1,7 @@
 name: Site
 
-# Deploys the app to GitHub Pages on every change to main, and twice a day
-# with fresh fund prices from snduk.com.
+# Publishes the app to the gh-pages branch (served by GitHub Pages) on every change
+# to main, and twice a day with fresh fund prices from snduk.com.
 on:
   push:
     branches: [main]
@@ -10,16 +10,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,22 +25,19 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - id: pages
-        uses: actions/configure-pages@v5
+      - name: Current site
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/pages" origin/gh-pages
       - name: Fund prices
-        run: node scripts/fetch-prices.mjs --out build/prices.json --previous "${{ steps.pages.outputs.base_url }}/prices.json"
+        run: node scripts/fetch-prices.mjs --out build/prices.json --previous "$RUNNER_TEMP/pages/prices.json"
       - name: Build
         run: node scripts/build.mjs --prices build/prices.json --font
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish
+        run: |
+          rsync -a --delete --exclude .git _site/ "$RUNNER_TEMP/pages/"
+          cd "$RUNNER_TEMP/pages"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Publish the site and fund prices"
+          git push origin HEAD:gh-pages
