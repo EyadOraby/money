@@ -1,0 +1,14 @@
+{
+  "name": "money",
+  "private": true,
+  "description": "Personal money planner: an installable web app that keeps its figures on the device.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node --check js/app.js && node --check js/model.js && node --check sw.js && node --check scripts/build.mjs && node --check scripts/fetch-prices.mjs && node --check scripts/snduk.mjs",
+    "build": "node scripts/build.mjs",
+    "prices": "node scripts/fetch-prices.mjs --out build/prices.json",
+    "serve": "npm run build && cd _site && python3 -m http.server 8080"
+  }
+}
