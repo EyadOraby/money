@@ -8,6 +8,8 @@ const SHELL = [
   'css/app.css',
   'js/app.js',
   'js/model.js',
+  'js/catalog.js',
+  'js/parse.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -16,7 +18,7 @@ const SHELL = [
   'icons/apple-touch-icon.png',
 ];
 // Cached when present; the app still works without them.
-const OPTIONAL = ['fonts/archivo.woff2', 'prices.json'];
+const OPTIONAL = ['fonts/inter.woff2', 'prices.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

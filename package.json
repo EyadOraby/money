@@ -6,7 +6,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
-    "check": "node --check js/app.js && node --check js/model.js && node --check sw.js && node --check scripts/build.mjs && node --check scripts/fetch-prices.mjs && node --check scripts/snduk.mjs",
+    "check": "node --check js/app.js && node --check js/model.js && node --check js/catalog.js && node --check js/parse.js && node --check sw.js && node --check scripts/build.mjs && node --check scripts/fetch-prices.mjs && node --check scripts/snduk.mjs",
     "build": "node scripts/build.mjs",
     "prices": "node scripts/fetch-prices.mjs --out build/prices.json",
     "serve": "npm run build && cd _site && python3 -m http.server 8080"
