@@ -1059,7 +1059,7 @@ $('#restore').addEventListener('click', () => {
   }
 });
 
-/* ---------- fund prices: prices.json, refreshed twice a day by the site's price job ---------- */
+/* ---------- fund prices: prices.json, refreshed several times a day by the site's price job ---------- */
 async function loadPrices(manual) {
   try {
     const r = await fetch('prices.json', { cache: 'no-cache' });
