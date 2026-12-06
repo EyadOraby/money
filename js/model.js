@@ -11,6 +11,7 @@ export const FREQ = {
 };
 export const PERMONTH = { once: 0, daily: 365 / 12, weekly: 52 / 12, monthly: 1, quarterly: 1 / 3, yearly: 1 / 12 };
 export const PAYOUT = {
+  daily: ['Every day', 0],
   monthly: ['Monthly', 1],
   quarterly: ['Every 3 months', 3],
   semiannual: ['Every 6 months', 6],
@@ -83,7 +84,26 @@ export function value(item, prices) {
 }
 
 export const cdPeriod = (i) => (PAYOUT[i.payout] || PAYOUT.monthly)[1];
-export const cdPayment = (i) => (((num(i.principal) * num(i.rate)) / 100) * cdPeriod(i)) / 12;
+/* A CD's yearly rates: one for a fixed or variable rate, one per year when the rate steps down. */
+export const cdRates = (i) => {
+  const list = String(i.rates || '').split(/[,;\s/]+/).map(num).filter((r) => r > 0);
+  return list.length ? list : [num(i.rate)];
+};
+/* Which year of the CD a date falls in: a payment on the anniversary still belongs to the year before. */
+export const cdYear = (i, d) => {
+  const s = parse(i.start);
+  let y = 0;
+  while (s && y < 100 && addMonths(s, 12 * (y + 1)) < d) y++;
+  return y;
+};
+export const cdRateOn = (i, d) => {
+  const r = cdRates(i);
+  return r[Math.min(cdYear(i, d), r.length - 1)];
+};
+export const cdPayment = (i, d = parse(i.start)) =>
+  i.payout === 'daily'
+    ? (num(i.principal) * cdRateOn(i, d)) / 100 / 365
+    : (((num(i.principal) * cdRateOn(i, d)) / 100) * (cdPeriod(i) || 12)) / 12;
 
 export const expired = (i, today) => {
   const e = parse(i.end);
@@ -115,13 +135,26 @@ export function events(items, from, to, today = from) {
       const e = parse(i.end);
       if (!s || !e) continue;
       const p = cdPeriod(i);
-      if (p === 0) {
-        push(e, i, (((num(i.principal) * num(i.rate)) / 100) * ((e - s) / 864e5)) / 365, { interest: true });
+      if (i.payout === 'daily') {
+        const first = from > s ? from : addDays(s, 1);
+        for (let d = first, k = 0; d <= e && d <= to && k < 4000; d = addDays(d, 1), k++) {
+          push(d, i, cdPayment(i, d), { interest: true, daily: true });
+        }
+      } else if (p === 0) {
+        // Paid at the end: simple interest for the days in each year, at that year's rate.
+        let total = 0;
+        for (let y = 0; y < 100; y++) {
+          const a = addMonths(s, 12 * y);
+          if (a >= e) break;
+          const b = addMonths(s, 12 * (y + 1)) < e ? addMonths(s, 12 * (y + 1)) : e;
+          total += (((num(i.principal) * cdRateOn(i, b)) / 100) * ((b - a) / 864e5)) / 365;
+        }
+        push(e, i, total, { interest: true });
       } else {
         for (let k = 1; k < 1000; k++) {
           const d = addMonths(s, k * p);
           if (d > e || d > to) break;
-          push(d, i, cdPayment(i), { interest: true });
+          push(d, i, cdPayment(i, d), { interest: true });
         }
       }
       push(e, i, num(i.principal), { principal: true });
@@ -152,7 +185,7 @@ export function monthly(items, today) {
       cost += Math.min(num(i.installment), num(i.amount)) * PERMONTH[i.freq || 'monthly'];
     if (i.kind === 'cd') {
       const e = parse(i.end);
-      if (!e || e >= today) interest += (num(i.principal) * num(i.rate)) / 100 / 12;
+      if (!e || e >= today) interest += (num(i.principal) * cdRateOn(i, today)) / 100 / 12;
     }
   }
   return { inc, cost, interest };

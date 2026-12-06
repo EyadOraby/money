@@ -45,19 +45,19 @@ const pricesFrom = typeof opt('prices') === 'string' ? opt('prices') : join(root
 await cp(pricesFrom, join(site, 'prices.json'));
 await writeFile(join(site, '.nojekyll'), '');
 
-// Archivo, served from the site itself so the app needs no other server.
+// Inter, served from the site itself so the app needs no other server.
 if (opt('font')) {
   try {
     const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
-    const css = await (await fetch('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap', { headers: { 'user-agent': ua } })).text();
+    const css = await (await fetch('https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap', { headers: { 'user-agent': ua } })).text();
     const latin = css.split('/* latin */')[1] || css;
     const url = /url\((https:[^)]+\.woff2)\)/.exec(latin)?.[1];
     if (!url) throw new Error('no woff2 in the font CSS');
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     await mkdir(join(site, 'fonts'), { recursive: true });
-    await writeFile(join(site, 'fonts', 'archivo.woff2'), Buffer.from(await res.arrayBuffer()));
-    console.log('font: Archivo added');
+    await writeFile(join(site, 'fonts', 'inter.woff2'), Buffer.from(await res.arrayBuffer()));
+    console.log('font: Inter added');
   } catch (err) {
     console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'warning: '}font not added (${err.message}); the app uses the system font`);
   }

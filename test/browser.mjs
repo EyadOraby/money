@@ -1,5 +1,6 @@
 // Opens the built site in Chromium like a phone: install readiness, restore a backup,
-// saving, offline start, a home-screen shortcut and the backup download.
+// saving, offline start, a home-screen shortcut, adding CDs (step by step and in one line)
+// and the backup download.
 //   node scripts/build.mjs && node test/browser.mjs
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -38,45 +39,70 @@ const step = (name) => console.log('ok -', name);
 
 try {
   await page.goto(url);
-  assert.equal(await page.isVisible('#empty'), true);
+  assert.equal(await page.isVisible('#welcome'), true);
   await page.evaluate(() => navigator.serviceWorker.ready);
   const cdp = await ctx.newCDPSession(page);
   assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors, []);
   step('installable, with a service worker');
 
   await page.setInputFiles('#fileIn', fixture);
-  await page.waitForFunction(() => document.querySelector('#net').textContent !== '–');
-  const units = 100;
+  await page.waitForFunction(() => document.querySelector('#welcome').hidden);
   const azg = JSON.parse(await readFile(join(site, 'prices.json'), 'utf8')).funds.AZG.price;
-  const expected = Math.round(50000 + 100000 + units * azg - 6000);
-  assert.equal(await page.textContent('#net'), `${expected.toLocaleString('en-US')}EGP`);
-  assert.match(await page.textContent('#tt'), /Salary/);
-  assert.match(await page.textContent('#debts'), /paid off by/);
+  const net = 'EGP' + (50000 + 100000 + 100 * azg - 6000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  assert.equal(await page.textContent('#net'), net);
+  assert.match(await page.textContent('#planList'), /Salary/);
+  assert.match(await page.textContent('#holdList'), /Phone instalments/);
   step('restores a backup and values it');
 
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-  assert.equal(await page.textContent('#net'), `${expected.toLocaleString('en-US')}EGP`);
+  assert.equal(await page.textContent('#net'), net);
   step('keeps the figures after a reload');
 
   await ctx.setOffline(true);
   await page.reload();
-  assert.equal(await page.textContent('#net'), `${expected.toLocaleString('en-US')}EGP`);
+  assert.equal(await page.textContent('#net'), net);
   await ctx.setOffline(false);
   step('opens offline');
 
   await page.goto(url + '?add=cost');
-  assert.equal(await page.evaluate(() => document.querySelector('#dlg').open), true);
-  await page.fill('#f-name', 'Internet');
+  assert.equal(await page.evaluate(() => document.querySelector('#sheet').open), true);
+  await page.click('[data-s="chip"][data-f="name"][data-v="Internet"]');
   await page.fill('#f-amount', '600');
-  await page.click('#saveBtn');
-  assert.match(await page.textContent('#costs'), /Internet/);
-  step('home-screen shortcut adds a cost');
+  await page.click('[data-s="save"]');
+  assert.match(await page.textContent('#holdList'), /Internet/);
+  step('home-screen shortcut adds a cost with a tap on its name');
 
+  await page.click('.nav .plus');
+  await page.click('[data-s="pick"][data-k="cd"]');
+  await page.click('[data-s="bank"][data-v="NBE"]');
+  await page.click('[data-s="product"][data-v="nbe-platinum-fixed"]');
+  await page.fill('#amount', '250k');
+  await page.click('#nextBtn');
+  assert.equal(await page.inputValue('#rate'), '18.75');
+  await page.click('#nextBtn');
+  await page.click('[data-s="start"]');
+  await page.click('[data-s="next"]');
+  assert.match(await page.textContent('.review'), /3,906 monthly/);
+  await page.click('#saveCd');
+  assert.match(await page.textContent('#holdList'), /Platinum, fixed rate/);
+  step('adds a CD by bank, certificate and amount');
+
+  await page.click('.nav .plus');
+  await page.click('[data-s="pick"][data-k="cd"]');
+  await page.fill('#line', 'Banque Misr 100k 20% quarterly 1y 1/1/2026');
+  await page.click('[data-s="line"]');
+  assert.equal(await page.textContent('.q'), 'Looks right?');
+  assert.match(await page.textContent('.review'), /5,000 every 3 months/);
+  await page.click('#saveCd');
+  assert.match(await page.textContent('#holdList'), /1-year CD/);
+  step('adds a CD typed in one line');
+
+  await page.click('.nav [data-go="more"]');
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#saveFile')]);
   assert.match(download.suggestedFilename(), /^money-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const saved = JSON.parse(await readFile(await download.path(), 'utf8'));
-  assert.equal(saved.items.length, 7);
+  assert.equal(saved.items.length, 9);
   step('saves a backup file');
 
   assert.deepEqual(problems, []);
