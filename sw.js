@@ -1,6 +1,6 @@
 // Keeps the app working offline. The build stamps VERSION from the app files,
 // so a new version of the app means a new cache, and the page offers to update.
-const VERSION = '33179b59ed93';
+const VERSION = '29e544fb28a8';
 const CACHE = 'money-' + VERSION;
 const SHELL = [
   './',
@@ -8,6 +8,8 @@ const SHELL = [
   'css/app.css',
   'js/app.js',
   'js/model.js',
+  'js/catalog.js',
+  'js/parse.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -16,7 +18,7 @@ const SHELL = [
   'icons/apple-touch-icon.png',
 ];
 // Cached when present; the app still works without them.
-const OPTIONAL = ['fonts/archivo.woff2', 'prices.json'];
+const OPTIONAL = ['fonts/inter.woff2', 'prices.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
