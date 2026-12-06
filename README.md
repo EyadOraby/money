@@ -26,7 +26,7 @@ It works offline; prices refresh when you're online.
 
 ## Fund prices
 
-`.github/workflows/site.yml` runs on every change to `main` and twice a day (06:17 and 18:17 Cairo time). It reads the price table on snduk.com (`scripts/fetch-prices.mjs`, parser in `scripts/snduk.mjs`), keeps the newer of the published and new price for each fund, builds the site with that `prices.json` and publishes it to the `gh-pages` branch, which GitHub Pages serves. If the page can't be read, the run warns and keeps the last prices; the app shows each price's date and flags prices more than 6 days old. `prices.json` in the repo is the starting point.
+`.github/workflows/site.yml` runs on every change to `main` and every 3 hours from 06:43 to 21:43 Cairo time (GitHub can skip a scheduled run, so there are several slots; a run with nothing new publishes nothing). It reads the price table on snduk.com (`scripts/fetch-prices.mjs`, parser in `scripts/snduk.mjs`), keeps the newer of the published and new price for each fund, builds the site with that `prices.json` and publishes it to the `gh-pages` branch, which GitHub Pages serves. If the page can't be read, the run warns and keeps the last prices; the app shows each price's date and flags prices more than 6 days old. `prices.json` in the repo is the starting point.
 
 GitHub pauses scheduled workflows after 60 days without commits; re-enable **Site** under Actions if prices stop updating.
 

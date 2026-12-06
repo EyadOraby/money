@@ -1,12 +1,14 @@
 name: Site
 
 # Publishes the app to the gh-pages branch (served by GitHub Pages) on every change
-# to main, and twice a day with fresh fund prices from snduk.com.
+# to main, and with fresh fund prices from snduk.com through the day.
+# GitHub may skip a scheduled run when it is busy, so there are six slots a day:
+# a run with nothing new publishes nothing, and one that gets through is enough.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 4,16 * * *' # 06:17 and 18:17 Cairo time
+    - cron: '43 4,7,10,13,16,19 * * *' # 06:43 to 21:43 Cairo time, every 3 hours
   workflow_dispatch:
 
 permissions:
