@@ -122,6 +122,16 @@ try {
   await page.waitForFunction(() => /Restored 9 entries/.test(document.body.textContent));
   step('opens it only with its password');
 
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.click('nav button:has-text("Home")');
+  const cut = await page.$$eval('.stats .stat', (cards) => {
+    const row = cards[0].parentElement.getBoundingClientRect();
+    return cards.filter((c) => { const r = c.getBoundingClientRect(); return r.left < row.left - 1 || r.right > row.right + 1; }).length;
+  });
+  assert.equal(cut, 0);
+  await page.setViewportSize({ width: 412, height: 915 });
+  step('shows every summary card on a wide screen');
+
   assert.deepEqual(problems, []);
   step('no errors on the page');
 } finally {
