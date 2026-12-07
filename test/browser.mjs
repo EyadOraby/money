@@ -1,6 +1,6 @@
 // Opens the built site in Chromium like a phone: install readiness, restore a backup,
 // saving, offline start, a home-screen shortcut, adding CDs (step by step and in one line)
-// and the backup download.
+// and the backup download, plain and password-protected.
 //   node scripts/build.mjs && node test/browser.mjs
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -104,6 +104,23 @@ try {
   const saved = JSON.parse(await readFile(await download.path(), 'utf8'));
   assert.equal(saved.items.length, 9);
   step('saves a backup file');
+
+  await page.fill('#backupPw', 'correct horse battery');
+  const [locked] = await Promise.all([page.waitForEvent('download'), page.click('#saveFile')]);
+  const lockedPath = await locked.path();
+  const lockedText = await readFile(lockedPath, 'utf8');
+  const wrapped = JSON.parse(lockedText);
+  assert.equal(wrapped.enc, 'AES-256-GCM');
+  assert.ok(!lockedText.includes('Salary'), 'a protected backup does not show the figures');
+  step('saves a password-protected backup');
+
+  await page.fill('#backupPw', 'not the password');
+  await page.setInputFiles('#fileIn', lockedPath);
+  await page.waitForFunction(() => /does not open/.test(document.body.textContent));
+  await page.fill('#backupPw', 'correct horse battery');
+  await page.setInputFiles('#fileIn', lockedPath);
+  await page.waitForFunction(() => /Restored 9 entries/.test(document.body.textContent));
+  step('opens it only with its password');
 
   assert.deepEqual(problems, []);
   step('no errors on the page');

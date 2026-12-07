@@ -10,6 +10,7 @@ const SHELL = [
   'js/model.js',
   'js/catalog.js',
   'js/parse.js',
+  'js/vault.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
