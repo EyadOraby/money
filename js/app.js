@@ -5,6 +5,7 @@ import {
 } from './model.js';
 import { BANKS, CD_PRODUCTS, CD_RATES_AS_OF, TERMS, INCOME_NAMES, COST_NAMES, bankOf, productOf } from './catalog.js';
 import { parseAmount, parseCdLine } from './parse.js';
+import { protect, unprotect, isProtected, MIN_PASSWORD } from './vault.js';
 
 /* ---------- small helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -988,6 +989,35 @@ document.addEventListener('click', (e) => {
 /* ---------- backup ---------- */
 const backupText = () => JSON.stringify({ app: 'money', v: 1, savedAt: new Date().toISOString(), items: state.items }, null, 1);
 const backupName = (ext) => `money-backup-${ymd(today())}.${ext}`;
+const backupPassword = () => $('#backupPw').value;
+// The backup as saved: encrypted when a password is typed in, plain otherwise.
+async function backupPayload() {
+  const pw = backupPassword();
+  if (!pw) return backupText();
+  if (pw.length < MIN_PASSWORD) throw new Error(`Use a password of at least ${MIN_PASSWORD} characters.`);
+  return protect(backupText(), pw);
+}
+// Reads a backup (plain or protected) and restores it.
+async function openBackup(text, how) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return toast(`That ${how} is not a backup from this app.`);
+  }
+  if (isProtected(data)) {
+    if (!backupPassword()) {
+      $('#backupPw').focus();
+      return toast('This backup is protected. Type its password in Backup password, then open it again.');
+    }
+    try {
+      data = JSON.parse(await unprotect(data, backupPassword()));
+    } catch {
+      return toast('That password does not open this backup.');
+    }
+  }
+  restore(data, how);
+}
 const backedUp = () => {
   setMeta({ lastBackup: new Date().toISOString() });
   renderMore();
@@ -1008,39 +1038,50 @@ function restore(data, how) {
     changed();
   });
 }
-$('#saveFile').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([backupText()], { type: 'application/json' }));
+$('#saveFile').addEventListener('click', async () => {
+  let payload;
+  try {
+    payload = await backupPayload();
+  } catch (err) {
+    return toast(err.message);
+  }
+  const url = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: backupName('json') });
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   backedUp();
-  toast('Backup saved to your downloads.');
+  toast(backupPassword() ? 'Protected backup saved to your downloads.' : 'Backup saved to your downloads.');
 });
 // Android's share sheet takes text files, not .json: send the same backup as .txt.
 const shareable = () => new File([backupText()], backupName('txt'), { type: 'text/plain' });
 if (navigator.canShare && navigator.canShare({ files: [shareable()] })) $('#shareFile').hidden = false;
 $('#shareFile').addEventListener('click', async () => {
   try {
-    await navigator.share({ files: [shareable()], title: 'Money backup' });
+    const payload = await backupPayload();
+    await navigator.share({
+      files: [new File([payload], backupName('txt'), { type: 'text/plain' })],
+      title: 'Money backup',
+    });
     backedUp();
   } catch (err) {
-    if (err && err.name !== 'AbortError') toast('Could not send it. Use Save a backup file.');
+    if (err && err.name !== 'AbortError') toast(err.message && err.message.startsWith('Use a password') ? err.message : 'Could not send it. Use Save a backup file.');
   }
 });
 $('#fileIn').addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!file) return;
-  try {
-    restore(JSON.parse(await file.text()), 'file');
-  } catch {
-    toast('That file is not a backup from this app.');
-  }
+  await openBackup(await file.text(), 'file');
 });
 $('#copy').addEventListener('click', async () => {
-  const text = backupText();
+  let text;
+  try {
+    text = await backupPayload();
+  } catch (err) {
+    return toast(err.message);
+  }
   $('#box').value = text;
   try {
     await navigator.clipboard.writeText(text);
@@ -1051,13 +1092,7 @@ $('#copy').addEventListener('click', async () => {
     toast('Select the text in the box and copy it.');
   }
 });
-$('#restore').addEventListener('click', () => {
-  try {
-    restore(JSON.parse($('#box').value), 'text');
-  } catch {
-    toast('That text is not a backup from this app.');
-  }
-});
+$('#restore').addEventListener('click', () => openBackup($('#box').value, 'text'));
 
 /* ---------- fund prices: prices.json, refreshed several times a day by the site's price job ---------- */
 async function loadPrices(manual) {

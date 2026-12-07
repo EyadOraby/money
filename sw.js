@@ -1,6 +1,6 @@
 // Keeps the app working offline. The build stamps VERSION from the app files,
 // so a new version of the app means a new cache, and the page offers to update.
-const VERSION = 'ef3d3699b582';
+const VERSION = 'ac1787ee5467';
 const CACHE = 'money-' + VERSION;
 const SHELL = [
   './',
@@ -10,6 +10,7 @@ const SHELL = [
   'js/model.js',
   'js/catalog.js',
   'js/parse.js',
+  'js/vault.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',

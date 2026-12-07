@@ -80,6 +80,11 @@
         <div class="card-h"><h2>Backup</h2></div>
         <p class="mut">Your figures are saved only on this device. Nothing is sent anywhere. Save a backup file now and then, and open it to move to another phone or computer.</p>
         <p class="note" id="lastBackup"></p>
+        <div class="fld" style="margin-top:14px">
+          <label for="backupPw">Backup password (optional)</label>
+          <input class="inp" id="backupPw" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
+        </div>
+        <p class="note">With a password, the backup file is encrypted (AES-256) and only opens with it. Keep the password safe: it is never saved, and nobody can recover it. Type it here again to open the file.</p>
         <div class="btns" style="margin-top:14px">
           <button class="btn pri" id="saveFile">Save a backup file</button>
           <button class="btn" id="shareFile" hidden>Send a backup…</button>
