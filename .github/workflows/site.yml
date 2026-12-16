@@ -1,14 +1,12 @@
 name: Site
 
 # Publishes the app to the gh-pages branch (served by GitHub Pages) on every change
-# to main, and with fresh fund prices from snduk.com through the day.
-# GitHub may skip a scheduled run when it is busy, so there are six slots a day:
-# a run with nothing new publishes nothing, and one that gets through is enough.
+# to main, and with fresh fund prices from snduk.com once a day.
+# The daily run is started from outside (workflow_dispatch) every morning at 08:47
+# Cairo time: GitHub's own schedule skipped about three runs in four and ran hours late.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '43 4,7,10,13,16,19 * * *' # 06:43 to 21:43 Cairo time, every 3 hours
   workflow_dispatch:
 
 permissions:
