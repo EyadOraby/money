@@ -48,6 +48,18 @@ h1, h2, h3, p { margin: 0; }
 
 .app { max-width: 560px; margin: 0 auto; padding: 0 18px calc(var(--nav) + var(--safe-b) + 28px); }
 
+/* Computers: a wider page, with Home in two columns (totals beside what's coming), the other tabs
+   at a readable width, and sheets as centred dialogs. Phones and tablets keep the single column. */
+@media (min-width: 1024px) {
+  .app { max-width: 1080px; padding-inline: 32px; }
+  #tab-home:not([hidden]) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 28px; align-items: start; }
+  .home-side > .card:first-child { margin-top: 24px; }
+  [data-tab]:not(#tab-home) { max-width: 760px; margin-inline: auto; }
+  .nav-in { max-width: 640px; }
+  dialog.sheet { margin: auto; border-radius: 26px; }
+  .toast { bottom: calc(var(--nav) + 24px); }
+}
+
 /* top bar */
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: max(18px, env(safe-area-inset-top)) 0 6px; }
 .top h1 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }

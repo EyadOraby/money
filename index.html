@@ -24,6 +24,7 @@
 
   <main>
     <section id="tab-home" data-tab="home" aria-label="Home">
+      <div class="home-main">
       <div class="hero">
         <div class="lab">Net worth, after what you owe</div>
         <div class="big num" id="net"><small>EGP</small><span class="amt">0</span></div>
@@ -39,6 +40,8 @@
           <button class="btn" data-action="add-menu">Add something else</button>
         </div>
       </div>
+      </div>
+      <div class="home-side">
       <div class="card">
         <div class="card-h"><h2>Next up</h2><button class="link" data-go="plan">See all</button></div>
         <ul class="events" id="nextUp"></ul>
@@ -48,6 +51,7 @@
         <div class="chart" id="fig"><svg id="chart" role="img" aria-label="Money in and out by month"></svg></div>
         <div class="legend"><span><i style="background:var(--green)"></i>In</span><span><i style="background:var(--red)"></i>Out</span><span><i style="background:var(--gold)"></i>Cash you'll hold</span></div>
         <div class="month-detail" id="monthDetail"></div>
+      </div>
       </div>
     </section>
 
