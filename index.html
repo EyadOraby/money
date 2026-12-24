@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Money</title>
+<meta name="description" content="What you have, what you owe, and when money comes in and goes out. Your figures stay on this device.">
+<meta name="theme-color" content="#0f0f12">
+<script src="js/look.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div id="topName" hidden><div class="hello" id="hello">Hello</div><h1 id="title" data-t="appName">Money</h1></div>
+    <div class="mo-nav" id="topMonth">
+      <button class="ic flip" id="moPrevB" aria-label="The month before" data-t-label="monthBefore"><span data-icon="back"></span></button>
+      <h1><button id="moTitle" aria-haspopup="dialog"></button></h1>
+      <button class="ic flip" id="moNextB" aria-label="The next month" data-t-label="monthAfter"><span data-icon="next"></span></button>
+    </div>
+    <div class="top-act">
+      <button id="install" class="pill" data-t="install" hidden>Install</button>
+      <button class="ic" id="find" data-action="find" aria-label="Search" data-t-label="search"><span data-icon="search"></span></button>
+      <button id="eye" class="ic" aria-pressed="false" aria-label="Hide amounts"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-home" data-tab="home" aria-label="Month" data-t-label="monthTab">
+      <div class="mo-main">
+        <div class="mo-top"><div class="hero" id="moHero" aria-live="polite"></div><button class="pill" id="moBack" data-t="thisMonth" hidden>This month</button></div>
+        <div class="welcome" id="welcome" hidden>
+          <h2 data-t="welcome">Let's set up your money</h2>
+          <p data-t="welcomeSub">Add what you spent today, or your salary and your bills. If you have a backup file, open it.</p>
+          <div class="btns">
+            <button class="btn pri" data-action="quick" data-t="addExpense">Add an expense</button>
+            <button class="btn" data-action="open-file" data-t="openFile">Open a backup file</button>
+            <button class="btn" data-action="add-menu" data-t="addElse">Add something else</button>
+          </div>
+        </div>
+        <div id="moMain">
+          <div class="slope"><svg id="slope" role="img" tabindex="0"></svg></div>
+          <p class="slope-say" id="slopeSay"></p>
+          <dl class="mo-sum" id="moSum"></dl>
+          <p class="mo-prev" id="moPrev"></p>
+          <div id="moTicks"></div>
+          <div id="moCats"></div>
+          <button class="mo-net" id="moNet"></button>
+          <p class="mo-back" id="moBackup" hidden></p>
+        </div>
+      </div>
+      <div class="mo-side" id="moSide">
+        <div id="moCome"></div>
+        <div id="moDays"></div>
+      </div>
+    </section>
+
+    <section id="tab-plan" data-tab="plan" aria-label="Coming up" data-t-label="comingUp" hidden>
+      <h2 class="tab-t" data-t="comingUp">Coming up</h2>
+      <div class="card" style="margin-top:0">
+        <div class="card-h"><h2 data-t="next12">Next 12 months</h2><span class="mut" id="chartHint" data-t="tapMonth">Tap a month</span></div>
+        <div class="chart" id="fig"><svg id="chart" role="img" aria-label="Money in and out by month" data-t-label="chartLabel"></svg></div>
+        <div class="legend"><span><i style="background:var(--green)"></i><span data-t="legendIn">In</span></span><span><i style="background:var(--red)"></i><span data-t="legendOut">Out</span></span><span><i style="background:var(--gold)"></i><span data-t="legendCash">Cash you'll hold</span></span></div>
+        <div class="month-detail" id="monthDetail"></div>
+      </div>
+      <h2 class="sec-t gap" data-t="byDate">By date</h2>
+      <div class="seg" role="group" aria-label="How far ahead" data-t-label="howFar">
+        <button data-days="30" aria-pressed="false" data-t="days30">30 days</button>
+        <button data-days="90" aria-pressed="true" data-t="months3">3 months</button>
+        <button data-days="365" aria-pressed="false" data-t="year1">1 year</button>
+      </div>
+      <div class="chips" style="margin-top:12px" role="group" aria-label="Which money" data-t-label="whichMoney">
+        <button class="chip" data-show="all" aria-pressed="true" data-t="all">All</button>
+        <button class="chip" data-show="in" aria-pressed="false" data-t="moneyIn">Money in</button>
+        <button class="chip" data-show="out" aria-pressed="false" data-t="moneyOut">Money out</button>
+      </div>
+      <div class="plan-sum" id="planSum"></div>
+      <div id="planList"></div>
+      <p class="note" id="daily"></p>
+    </section>
+
+    <section id="tab-hold" data-tab="hold" aria-label="Holdings" data-t-label="holdings" hidden>
+      <div class="hero">
+        <div class="lab" data-t="netWorth">Net worth, after what you owe</div>
+        <div class="big num" id="net"><small>EGP</small><span class="amt">0</span></div>
+        <div class="chg" id="chg"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="holdList"></div>
+      <p class="note" id="feedNote"></p>
+    </section>
+
+    <section id="tab-more" data-tab="more" aria-label="More" data-t-label="more" hidden>
+      <h2 class="tab-t" data-t="more">More</h2>
+      <div class="card" id="lookCard">
+        <div class="card-h"><h2 data-t="lookTitle">Look and language</h2></div>
+        <div class="fld">
+          <div class="lab" id="themeLab" data-t="theme">Look</div>
+          <div class="seg in-card" role="group" aria-labelledby="themeLab">
+            <button data-theme-set="auto" aria-pressed="true" data-t="auto">Automatic</button>
+            <button data-theme-set="light" aria-pressed="false" data-t="light">Light</button>
+            <button data-theme-set="dark" aria-pressed="false" data-t="dark">Dark</button>
+          </div>
+        </div>
+        <div class="fld" style="margin-top:14px">
+          <div class="lab" id="langLab" data-t="language">Language</div>
+          <div class="seg in-card" role="group" aria-labelledby="langLab">
+            <button data-lang-set="auto" aria-pressed="true" data-t="auto">Automatic</button>
+            <button data-lang-set="ar" aria-pressed="false" lang="ar">العربية</button>
+            <button data-lang-set="en" aria-pressed="false" lang="en">English</button>
+          </div>
+        </div>
+        <p class="note" data-t="autoNote">Automatic follows your phone or computer.</p>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-t="backup">Backup</h2></div>
+        <p class="mut" data-t="backupSub">Your figures are saved only on this device. Nothing is sent anywhere. Save a backup file now and then, and open it to move to another phone or computer.</p>
+        <p class="note" id="lastBackup"></p>
+        <p class="note" id="keptNote"></p>
+        <div class="fld" style="margin-top:14px">
+          <label for="backupPw" data-t="backupPw">Backup password (optional)</label>
+          <input class="inp" id="backupPw" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" data-t-ph="backupPwPh">
+        </div>
+        <p class="note" data-t="backupPwNote">With a password, the backup file is encrypted (AES-256) and only opens with it. Keep the password safe: it is never saved, and nobody can recover it. Type it here again to open the file.</p>
+        <div class="btns" style="margin-top:14px">
+          <button class="btn pri" id="saveFile" data-t="saveFile">Save a backup file</button>
+          <button class="btn" id="shareFile" data-t="sendFile" hidden>Send a backup…</button>
+          <button class="btn" data-action="open-file" data-t="openFile">Open a backup file</button>
+        </div>
+        <details class="more" style="margin-top:8px"><summary data-t="asText">Copy or paste as text</summary>
+          <div class="btns"><button class="btn" id="copy" data-t="copyBackup">Copy backup</button><button class="btn" id="restore" data-t="restoreBox">Restore from the box</button></div>
+          <textarea class="inp" id="box" dir="ltr" aria-label="Backup text" data-t-label="backupText" spellcheck="false" style="margin-top:10px"></textarea>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-t="filesTitle">Files</h2></div>
+        <p class="mut" data-t="filesSub">What you spent as a table for a spreadsheet, and the days something has to be paid for your phone's calendar.</p>
+        <div class="btns" style="margin-top:14px">
+          <button class="btn" id="csv" data-t="saveCsv">Save a table (CSV)</button>
+          <button class="btn" id="ics" data-t="saveIcs">Save the due dates (calendar)</button>
+        </div>
+        <label class="tick" style="margin-top:8px"><input type="checkbox" id="icsAmounts"><span data-t="icsAmounts">Write the amounts in the calendar too</span></label>
+        <p class="note" data-t="icsNote">Open the calendar file and your phone adds the dates, each with a reminder the day before. Most calendars are copied to their company's servers, so the amounts stay out unless you want them there. This page can't send reminders by itself.</p>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-t="lockName">Code on opening</h2><button class="link" id="lockSet"></button></div>
+        <p class="mut" data-t="lockWhat">Asks for a code when the app opens, and after a minute away from it.</p>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-t="fundPrices">Fund prices</h2><button class="link" id="refresh" data-t="checkNow">Check now</button></div>
+        <ul class="rows" id="priceList"></ul>
+        <p class="note" data-t="pricesNote">From snduk.com, updated several times a day. Funds with a live price are valued at units × price.</p>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 data-t="install">Install</h2></div>
+        <p class="mut" data-t="installNote">On Android, open this page in Chrome and tap Install at the top, or menu ⋮ then Add to home screen. Long-press the icon for Add an expense and Add a CD. On iPhone: Safari, Share, Add to Home Screen. It works without internet.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Main" data-t-label="mainNav">
+  <div class="nav-in">
+    <button data-go="home" aria-current="page"><span data-icon="month"></span><span data-t="monthTab">Month</span></button>
+    <button data-go="plan"><span data-icon="calendar"></span><span data-t="comingUp">Coming up</span></button>
+    <button class="plus" data-action="quick" aria-label="Add an expense" data-t-label="addExpense"><span data-icon="plus"></span></button>
+    <button data-go="hold"><span data-icon="wallet"></span><span data-t="holdings">Holdings</span></button>
+    <button data-go="more"><span data-icon="more"></span><span data-t="more">More</span></button>
+  </div>
+</nav>
+
+<dialog id="sheet" class="sheet" aria-label="Details" data-t-label="details" tabindex="-1"><div class="grab"></div><div id="sheetBody"></div></dialog>
+<dialog id="lock" class="lock" aria-label="Code" data-t-label="lockTitle"></dialog>
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastAct" data-t="undo">Undo</button></div>
+<input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" hidden>
+</body>
+</html>

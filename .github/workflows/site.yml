@@ -1,0 +1,41 @@
+name: Site
+
+# Puts today's fund prices from snduk.com into prices.json. The app itself is published from its
+# private repository. Started from outside every morning at 08:47 Cairo time (workflow_dispatch);
+# GitHub's own schedule, which often skips a run, is the second chance and does nothing when today's
+# prices are in already.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 7 * * *'
+    - cron: '20 9 * * *'
+    - cron: '20 12 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fund prices
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(node -p "JSON.parse(require('fs').readFileSync('prices.json')).checkedAt.slice(0, 10)" --input-type=commonjs)" = "$(date -u +%F)" ]; then
+            echo "Today's prices are in already"; exit 0
+          fi
+          node scripts/fetch-prices.mjs --out new-prices.json --previous prices.json
+          mv new-prices.json prices.json
+      - name: Publish
+        run: |
+          git add prices.json
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Fund prices"
+          git push origin HEAD:main
